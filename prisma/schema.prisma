@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Currency {
+  GBP
+  USD
+  EUR
+}
+
+enum AccountType {
+  CURRENT
+  SAVINGS
+  CREDIT
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAWAL
+}
+
+model User {
+
+  id           String   @id @default(uuid())
+
+  phoneNumber  String   @unique
+
+  email        String   @unique
+
+  passwordHash String
+
+  name         String
+
+  address      Address?
+
+  accounts     Account[]
+
+  deletedAt    DateTime?
+
+  createdTimestamp    DateTime @default(now())
+
+  updatedTimestamp    DateTime @updatedAt
+
+}
+
+model Address {
+  id        String @id @default(uuid())
+  userId    String @unique
+
+  line1     String
+  line2     String?
+  line3     String?
+  town      String
+  postcode  String
+  county    String
+
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  deletedAt DateTime?
+}
+
+model Account {
+  id            String      @id @default(uuid())
+  userId        String
+
+  name          String
+  accountNumber String      @unique
+  sortCode      String
+  balance Int       @default(0)
+
+  currency      Currency
+  accountType   AccountType
+
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions  Transaction[]
+
+  deletedAt            DateTime?
+  createdTimestamp     DateTime    @default(now())
+  updatedTimestamp     DateTime    @updatedAt
+
+  @@index([userId])
+}
+
+model Transaction {
+  id              String          @id @default(uuid())
+  accountId       String
+
+  amount   Int
+  type            TransactionType
+
+  account         Account         @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  deletedAt              DateTime?
+  createdTimestamp       DateTime        @default(now())
+  reference              String
+
+  @@index([accountId])
+  @@index([createdTimestamp])
+}
