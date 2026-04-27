@@ -1,9 +1,9 @@
 
-import type { PrismaClient } from '@prisma/client'
-import type { UserCreate, UserUpdate } from '../types/user-types.js';
+import { Prisma, type PrismaClient } from '@prisma/client'
+import type { UserCreate, UserUpdate } from '../../types/user-types.js';
 import bcrypt from "bcrypt";
-import { removeUndefined } from '../common/common.js';
-import { BadRequest, Forbidden, NotFound } from '../common/app-error.js';
+import { removeUndefined } from '../../common/common.js';
+import { BadRequest, Forbidden, NotFound } from '../../common/app-error.js';
 
 
 export const checkIfUserExist = async (prisma: PrismaClient, userId: string, authId: string): Promise<boolean> => {
@@ -50,11 +50,12 @@ export const createUser = async (prisma: PrismaClient, user: UserCreate) => {
         return storedUser;
 
     } catch (error: any) {
-        if (error.code === "P2002") {
+        if (error instanceof Prisma.PrismaClientKnownRequestError &&
+            error.code === "P2002") {
             throw BadRequest('User already exist')
 
         }
-        throw error;
+        throw BadRequest('testing');
 
     }
 

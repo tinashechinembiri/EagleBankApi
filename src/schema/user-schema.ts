@@ -36,20 +36,27 @@ export const createUserSchema = z.object({
 
 export const UpdateUserSchema = z.object({
     name: z.string()
-        .min(2, "Name must be at leat 2 characters")
+        .min(2, "Name must be at least 2 characters")
         .max(50, "Name too long")
         .optional(),
     address: addressSchema.optional(),
     phoneNumber: z.string()
-        .regex(/^\+? [0 - 9]{ 1, 14}$ /, "Invalid phone number")
+        .regex(/^\+?[0-9]{1,14}$/, "Invalid phone number")
         .optional(),
-    email: z.email("Invalid email address").optional(),
+    email: z
+        .email("Invalid email address")
+        .optional(),
     password: z.string()
-        .min(8, "Password must be at least 8 characters")
+        .min(8)
         .max(100)
-        .regex(/[A-Z]/, "Must include at least one uppercase letter")
-        .regex(/[a-z]/, "Must include at least one lowercase letter")
-        .regex(/[0-9]/, "Must include at least one number")
+        .regex(/[A-Z]/)
+        .regex(/[a-z]/)
+        .regex(/[0-9]/)
         .optional(),
-})
+}).refine(
+    (data) => Object.keys(data).length > 0,
+    {
+        message: "At least one field must be provided",
+    }
+)
 

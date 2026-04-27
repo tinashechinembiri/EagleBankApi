@@ -1,7 +1,7 @@
 import { FastifyRequest, FastifyReply } from "fastify";
-import { UserCreate, UserUpdate } from "../types/user-types.js";
-import { checkIfUserExist, createUser, deleteUser, getUser, updateUser } from "../service/user-service.js";
-import { Forbidden } from "../common/app-error.js";
+import { UserCreate, UserUpdate } from "../../types/user-types.js";
+import { checkIfUserExist, createUser, deleteUser, getUser, updateUser } from "./user.service.js";
+import { Forbidden } from "../../common/app-error.js";
 
 export const createUserController = async (request: FastifyRequest<{ Body: UserCreate }>,
     reply: FastifyReply) => {
@@ -13,7 +13,8 @@ export const createUserController = async (request: FastifyRequest<{ Body: UserC
         reply.code(201).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        console.log("value ", error);
+        reply.code(error.statusCode).send({ error: error.message })
     }
 
 }
@@ -22,7 +23,6 @@ export const getUserController = async (request: FastifyRequest<{ Params: { id: 
     reply: FastifyReply) => {
 
     try {
-
 
         const user = request.user;
         const { id } = request.params
@@ -33,10 +33,9 @@ export const getUserController = async (request: FastifyRequest<{ Params: { id: 
 
         reply.code(200).send(result);
 
-
     } catch (error: any) {
 
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send({ message: error.message })
     }
 }
 
@@ -48,7 +47,7 @@ export const updateUserController = async (request: FastifyRequest<{ Body: UserU
         const { prisma } = request.server
         const { id } = request.params
         const user = request.user;
-        const authId = user?.id ?? ""
+        const authId = user.id
 
 
         await checkIfUserExist(prisma, id, authId);
@@ -59,7 +58,7 @@ export const updateUserController = async (request: FastifyRequest<{ Body: UserU
         reply.code(200).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send({ message: error.message })
     }
 
 }
@@ -68,7 +67,8 @@ export const deleteUserController = async (request: FastifyRequest<{ Params: { i
     const { prisma } = request.server
     const { id } = request.params
     const user = request.user;
-    const authId = user?.id ?? ""
+    const authId = user.id
+
     try {
 
         await checkIfUserExist(prisma, id, authId);
@@ -76,7 +76,8 @@ export const deleteUserController = async (request: FastifyRequest<{ Params: { i
         reply.code(204).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+
+        reply.code(error.statusCode).send({ message: error.message })
     }
 
 }

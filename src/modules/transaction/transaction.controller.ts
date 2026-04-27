@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { createTransaction, getTransaction, listAccountTransactions } from "../service/transcation-service.js";
-import { CreateTransactionSchema } from "../schema/transaction-schema.js";
+import { createTransaction, getTransaction, listAccountTransactions } from "./transcation.service.js";
+import { CreateTransactionSchema } from "../../schema/transaction-schema.js";
 
 export const createTransactionController = async (request: FastifyRequest<{ Body: CreateTransactionSchema, Params: { accountId: string } }>,
     reply: FastifyReply) => {
@@ -8,13 +8,13 @@ export const createTransactionController = async (request: FastifyRequest<{ Body
         const body = request.body;
         const { prisma } = request.server;
         const userId = request.user.id;
-        const accountId = request.params.accountId
+        const accountId = request.params.accountId;
 
-        const result = await createTransaction(prisma, body, accountId, userId)
+        const result = await createTransaction(prisma, body, accountId, userId);
         reply.code(201).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send(error.message);
     }
 
 }
@@ -29,7 +29,7 @@ export const listAccountTransactionController = async (request: FastifyRequest<{
         reply.code(200).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send(error.message);
 
     }
 
@@ -45,8 +45,7 @@ export const getTransactionController = async (request: FastifyRequest<{ Params:
         reply.code(200).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
-
+        reply.code(error.statusCode).send(error.message)
     }
 
 }

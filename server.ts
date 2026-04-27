@@ -2,25 +2,31 @@ import Fastify from 'fastify'
 import fastifyJwt from '@fastify/jwt'
 import { authenticate } from './src/common/auth';
 import prismaPlugin from './src/prisma/prisma.js'
-import userRoutes from './src/routes/user-routes.js';
-import authRoutes from './src/routes/login-routes.js';
+import userRoutes from './src/modules/user/user.routes.js';
+import loginRoute from './src/modules/login/login.route.js';
+import transactionRoutes from './src/modules/transaction/transaction.routes.js';
+import accountRoutes from './src/modules/account/account.routes.js';
+import 'dotenv/config'
 const fastify = Fastify({ logger: true });
 
 await fastify.register(prismaPlugin)
 
-fastify.get('/', async (request, reply) => {
-    return { message: 'API is running' }
-})
+fastify.get("/health", async (request, reply) => {
+    return { status: "ok" };
+});
 
+console.log(process.env.DATABASE_URL)
 
 fastify.register(fastifyJwt, {
-    secret: 'supersecretkey' // use env var in real apps
+    secret: process.env.JWT_SECRET as string
 })
 
 fastify.decorate("authenticate", authenticate)
 
-await fastify.register(userRoutes)
-await fastify.register(authRoutes)
+await fastify.register(loginRoute, { prefix: "/v1/login" })
+await fastify.register(userRoutes, { prefix: "/v1/user" })
+await fastify.register(accountRoutes, { prefix: "/v1/accounts" })
+await fastify.register(transactionRoutes, { prefix: "/v1/accounts" })
 
 const start = async () => {
     try {
@@ -34,4 +40,5 @@ const start = async () => {
 }
 
 start()
+
 

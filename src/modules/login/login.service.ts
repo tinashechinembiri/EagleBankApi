@@ -1,7 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 
-import type { LoginInput } from "../schema/login-schema.js";
-import { NotFound, Unauthorized } from "../common/app-error.js";
+import type { LoginInput } from "../../schema/login-schema.js";
+import { NotFound, Unauthorized } from "../../common/app-error.js";
 import bcrypt from "bcrypt";
 
 export const loginService = async (user: LoginInput, prisma: PrismaClient) => {

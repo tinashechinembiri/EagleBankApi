@@ -8,6 +8,5 @@ export const authenticate = async (request: FastifyRequest,
 
     } catch (error: any) {
         reply.code(401).send({ error: "Unauthorized" });
-
     }
 }

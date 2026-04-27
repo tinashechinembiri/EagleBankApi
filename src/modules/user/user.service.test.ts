@@ -1,5 +1,5 @@
-import { BadRequest, Forbidden, NotFound } from "../common/app-error.js";
-import { checkIfUserExist, createUser, deleteUser, getUser, updateUser } from "./user-service.js";
+import { BadRequest, Forbidden, NotFound } from "../../common/app-error.js";
+import { checkIfUserExist, createUser, deleteUser, getUser, updateUser } from "./user.service.js";
 
 describe('user-service', () => {
     let mockPrisma: any;

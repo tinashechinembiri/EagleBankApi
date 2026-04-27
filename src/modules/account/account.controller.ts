@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { AccountInput, AccountUpdateInput } from "../schema/account-schema.js";
-import { createAccount, deleteAccount, getAccount, listUserBankAccounts, updateAccount } from "../service/account-service.js";
+import { AccountInput, AccountUpdateInput } from "../../schema/account-schema.js";
+import { createAccount, deleteAccount, getAccount, listUserBankAccounts, updateAccount } from "./account.service.js";
 
 export const createAccountController = async (request: FastifyRequest<{ Body: AccountInput }>,
     reply: FastifyReply) => {
@@ -13,7 +13,7 @@ export const createAccountController = async (request: FastifyRequest<{ Body: Ac
         reply.code(201).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send({ message: error.message })
     }
 
 }
@@ -29,7 +29,7 @@ export const listAccountController = async (request: FastifyRequest<{ Body: Acco
         reply.code(200).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send({ message: error.message })
     }
 
 }
@@ -43,7 +43,7 @@ export const getAccountController = async (request: FastifyRequest<{ Params: { a
         reply.code(200).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send({ message: error.message })
     }
 
 }
@@ -58,7 +58,7 @@ export const updateAccountController = async (request: FastifyRequest<{ Params: 
         reply.code(200).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send({ message: error.message })
     }
 
 }
@@ -72,7 +72,7 @@ export const deleteAccountController = async (request: FastifyRequest<{ Params: 
         reply.code(204).send(result);
 
     } catch (error: any) {
-        reply.code(error.code).send(error.message)
+        reply.code(error.statusCode).send(error.message)
     }
 
 }

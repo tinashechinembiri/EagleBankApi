@@ -1,7 +1,7 @@
 import { PrismaClient, Transaction } from "@prisma/client";
-import { CreateTransactionSchema } from "../schema/transaction-schema.js";
-import { getAccount } from "./account-service.js";
-import { BadRequest, Forbidden, NotFound } from "../common/app-error.js";
+import { CreateTransactionSchema } from "../../schema/transaction-schema.js";
+import { getAccount } from "../account/account.service.js";
+import { BadRequest, Forbidden, NotFound } from "../../common/app-error.js";
 
 export const createTransaction = async (prisma: PrismaClient, input: CreateTransactionSchema, accountId: string, userId: string) => {
 

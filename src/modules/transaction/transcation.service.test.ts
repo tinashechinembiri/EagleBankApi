@@ -2,7 +2,7 @@ import {
     createTransaction,
     getTransaction,
     listAccountTransactions,
-} from './transcation-service.js'
+} from './transcation.service.js'
 
 describe('transaction service', () => {
     let mockPrisma: any
