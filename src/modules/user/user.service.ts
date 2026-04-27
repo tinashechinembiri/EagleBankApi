@@ -57,7 +57,7 @@ export const createUser = async (prisma: PrismaClient, user: UserCreate) => {
     ) {
       throw BadRequest('User already exist');
     }
-    throw BadRequest('testing');
+    throw error;
   }
 };
 

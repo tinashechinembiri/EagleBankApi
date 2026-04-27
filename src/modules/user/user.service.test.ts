@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import { BadRequest, Forbidden, NotFound } from '../../common/app-error.js';
 import {
   checkIfUserExist,
@@ -6,6 +7,7 @@ import {
   getUser,
   updateUser,
 } from './user.service.js';
+import { removeDeepKeys } from '../../common/common.js';
 
 describe('user-service', () => {
   let mockPrisma: any;
@@ -126,8 +128,13 @@ describe('user-service', () => {
     });
 
     it('should throw an error if user already exist', async () => {
-      const error = new Error('Something failed') as any;
-      error.code = 'P2002';
+      const error = new Prisma.PrismaClientKnownRequestError(
+        'Unique constraint failed',
+        {
+          code: 'P2002',
+          clientVersion: '5.x',
+        }
+      );
       const createSpy = jest.spyOn(mockPrisma.user, 'create');
       createSpy.mockRejectedValue(error);
       await expect(createUser(mockPrisma, user)).rejects.toThrow(
@@ -154,14 +161,17 @@ describe('user-service', () => {
         address: {},
         phoneNumber: '+447700900001',
         email: 'test@example.com',
-        createdTimestamp: new Date(),
-        updatedTimestamp: new Date(),
+        createdTimestamp: new Date().toISOString(),
+        updatedTimestamp: new Date().toISOString(),
         deletedAt: null,
       };
 
       prisma.user.findUnique.mockResolvedValue(user);
+      const result = removeDeepKeys(user, ['deletedAt']);
 
-      await expect(getUser(prisma, 'user-1', 'user-1')).resolves.toEqual(user);
+      await expect(getUser(prisma, 'user-1', 'user-1')).resolves.toEqual(
+        result
+      );
 
       expect(prisma.user.findUnique).toHaveBeenCalledWith({
         where: {

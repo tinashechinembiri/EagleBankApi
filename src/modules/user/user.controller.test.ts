@@ -139,7 +139,7 @@ describe('user controllers', () => {
 
     it('should not update user if checkIfUserExist throws', async () => {
       const error = {
-        code: 403,
+        statusCode: 403,
         message: 'Forbidden',
       };
 
@@ -170,7 +170,7 @@ describe('user controllers', () => {
 
       expect(updateUserSpy).not.toHaveBeenCalled();
       expect(reply.code).toHaveBeenCalledWith(403);
-      expect(reply.send).toHaveBeenCalledWith('Forbidden');
+      expect(reply.send).toHaveBeenCalledWith({ message: 'Forbidden' });
     });
   });
 
@@ -212,7 +212,7 @@ describe('user controllers', () => {
 
     it('should not delete user if checkIfUserExist throws', async () => {
       const error = {
-        code: 403,
+        statusCode: 403,
         message: 'Forbidden',
       };
 
@@ -240,7 +240,7 @@ describe('user controllers', () => {
 
       expect(deleteUserSpy).not.toHaveBeenCalled();
       expect(reply.code).toHaveBeenCalledWith(403);
-      expect(reply.send).toHaveBeenCalledWith('Forbidden');
+      expect(reply.send).toHaveBeenCalledWith({ message: 'Forbidden' });
     });
   });
 });
