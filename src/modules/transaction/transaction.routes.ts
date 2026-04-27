@@ -17,7 +17,10 @@ export default async function transactionRoutes(fastify: FastifyInstance) {
     Params: { accountId: string };
   }>(
     '/:accountId/transactions',
-    { preHandler: [validate(transactionSchema)], preHandler: [authenticate] },
+    {
+      preHandler: [validate(transactionSchema)],
+      preValidation: [authenticate],
+    },
     createTransactionController
   );
 

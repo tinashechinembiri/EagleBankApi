@@ -22,7 +22,7 @@ export const createTransactionController = async (
     const result = await createTransaction(prisma, body, accountId, userId);
     reply.code(201).send(result);
   } catch (error: any) {
-    reply.code(error.statusCode).send(error.message);
+    reply.code(error.statusCode).send({ message: error.message });
   }
 };
 
@@ -37,7 +37,7 @@ export const listAccountTransactionController = async (
     const result = await listAccountTransactions(prisma, accountId, userId);
     reply.code(200).send(result);
   } catch (error: any) {
-    reply.code(error.statusCode).send(error.message);
+    reply.code(error.statusCode).send({ message: error.message });
   }
 };
 
@@ -59,6 +59,6 @@ export const getTransactionController = async (
     );
     reply.code(200).send(result);
   } catch (error: any) {
-    reply.code(error.statusCode).send(error.message);
+    reply.code(error.statusCode).send({ message: error.message });
   }
 };

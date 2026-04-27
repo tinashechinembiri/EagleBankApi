@@ -1,7 +1,7 @@
 import { Prisma, type PrismaClient } from '@prisma/client';
 import type { UserCreate, UserUpdate } from '../../types/user-types.js';
 import bcrypt from 'bcrypt';
-import { removeUndefined } from '../../common/common.js';
+import { removeDeepKeys, removeUndefined } from '../../common/common.js';
 import { BadRequest, Forbidden, NotFound } from '../../common/app-error.js';
 
 export const checkIfUserExist = async (
@@ -45,8 +45,11 @@ export const createUser = async (prisma: PrismaClient, user: UserCreate) => {
         address: true,
       },
     });
-
-    return storedUser;
+    const returnUser = removeDeepKeys(storedUser, [
+      'deletedAt',
+      'passwordHash',
+    ]);
+    return returnUser;
   } catch (error: any) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -86,7 +89,8 @@ export const getUser = async (
   if (user.id !== userId) {
     throw Forbidden('Wrong user');
   }
-  return user;
+  const getUser = removeDeepKeys(user, ['deletedAt']);
+  return getUser;
 };
 
 export const updateUser = async (
@@ -98,7 +102,7 @@ export const updateUser = async (
   const { address, ...updateUserData } = user;
 
   const userData = removeUndefined(updateUserData);
-  return prisma.user.update({
+  const updatedUser = await prisma.user.update({
     where: { id: userId, deletedAt: null },
     data: {
       ...userData,
@@ -115,6 +119,8 @@ export const updateUser = async (
       address: true,
     },
   });
+  const returnUser = removeDeepKeys(updatedUser, ['deletedAt', 'passwordHash']);
+  return returnUser;
 };
 
 export const deleteUser = async (prisma: PrismaClient, userId: string) => {
