@@ -1,8 +1,8 @@
-import { FastifyInstance } from 'fastify';
+import type { FastifyInstance } from 'fastify';
 import {
-  AccountInput,
+  type AccountInput,
   accountSchema,
-  AccountUpdateInput,
+  type AccountUpdateInput,
   accountUpdateSchema,
 } from '../../schema/account-schema.js';
 import { authenticate } from '../../common/auth.js';

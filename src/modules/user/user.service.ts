@@ -99,6 +99,7 @@ export const updateUser = async (
   user: UserUpdate
 ) => {
   const userAddress = user.address;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { address, ...updateUserData } = user;
 
   const userData = removeUndefined(updateUserData);

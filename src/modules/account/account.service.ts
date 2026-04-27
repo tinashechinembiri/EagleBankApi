@@ -1,5 +1,5 @@
 import type { AccountType, PrismaClient } from '@prisma/client';
-import { AccountInput } from '../../schema/account-schema.js';
+import type { AccountInput } from '../../schema/account-schema.js';
 import { BadRequest, Forbidden, NotFound } from '../../common/app-error.js';
 
 const ACCOUNT_REGEX = /^01\d{6}$/;
@@ -117,7 +117,6 @@ export const getAccount = async (
   userId: string,
   accountId: string
 ) => {
-  console.log(accountId);
   const account = await prisma.account.findUnique({ where: { id: accountId } });
   if (!account || account.deletedAt) {
     throw NotFound('Account not found');
@@ -126,7 +125,7 @@ export const getAccount = async (
   if (account.userId !== userId) {
     throw Forbidden('User does not own this account');
   }
-
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { deletedAt, ...safeAccount } = account;
 
   return safeAccount;
@@ -144,6 +143,7 @@ export const updateAccount = async (
     where: { id: accountId },
     data: { name },
   });
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { deletedAt, ...safeAccount } = updated;
   return safeAccount;
 };

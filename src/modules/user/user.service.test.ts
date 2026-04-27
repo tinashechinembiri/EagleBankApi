@@ -101,8 +101,8 @@ describe('user-service', () => {
         passwordHash: 'passwordHash',
       });
 
-      const result = await createUser(mockPrisma, user);
-      console.log(createSpy.mock.calls[0][0]);
+      await createUser(mockPrisma, user);
+
       expect(createSpy).toHaveBeenCalledWith({
         data: expect.objectContaining({
           name: 'test user',

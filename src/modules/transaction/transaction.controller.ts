@@ -1,10 +1,10 @@
-import { FastifyReply, FastifyRequest } from 'fastify';
+import type { FastifyReply, FastifyRequest } from 'fastify';
 import {
   createTransaction,
   getTransaction,
   listAccountTransactions,
 } from './transcation.service.js';
-import { CreateTransactionSchema } from '../../schema/transaction-schema.js';
+import type { CreateTransactionSchema } from '../../schema/transaction-schema.js';
 
 export const createTransactionController = async (
   request: FastifyRequest<{

@@ -1,5 +1,5 @@
-import { PrismaClient, Transaction } from '@prisma/client';
-import { CreateTransactionSchema } from '../../schema/transaction-schema.js';
+import type { PrismaClient, Transaction } from '@prisma/client';
+import type { CreateTransactionSchema } from '../../schema/transaction-schema.js';
 import { getAccount } from '../account/account.service.js';
 import { BadRequest, Forbidden, NotFound } from '../../common/app-error.js';
 
@@ -113,6 +113,7 @@ export const getTransaction = async (
 };
 
 const getResponseResults = (userId: string, transactions: Transaction[]) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   return transactions.map(({ deletedAt, ...transaction }) => ({
     ...transaction,
     userId,

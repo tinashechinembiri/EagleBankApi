@@ -1,6 +1,6 @@
-import { FastifyInstance } from 'fastify';
+import type { FastifyInstance } from 'fastify';
 import { validate } from '../../common/validation.js';
-import { LoginInput, loginSchema } from '../../schema/login-schema.js';
+import { type LoginInput, loginSchema } from '../../schema/login-schema.js';
 import { loginController } from './login.controller.js';
 
 export default async function loginRoute(fastify: FastifyInstance) {

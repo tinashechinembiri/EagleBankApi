@@ -14,7 +14,7 @@ const fastify = Fastify({ logger: true });
 
 await fastify.register(prismaPlugin);
 
-fastify.get('/health', async (request, reply) => {
+fastify.get('/health', async () => {
   return { status: 'ok' };
 });
 

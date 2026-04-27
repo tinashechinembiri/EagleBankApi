@@ -1,4 +1,4 @@
-import { FastifyInstance } from 'fastify';
+import type { FastifyInstance } from 'fastify';
 import {
   createTransactionController,
   getTransactionController,
@@ -6,7 +6,7 @@ import {
 } from './transaction.controller.js';
 import { authenticate } from '../../common/auth.js';
 import {
-  CreateTransactionSchema,
+  type CreateTransactionSchema,
   transactionSchema,
 } from '../../schema/transaction-schema.js';
 import { validate } from '../../common/validation.js';

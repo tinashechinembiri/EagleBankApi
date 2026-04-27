@@ -1,5 +1,5 @@
-import { FastifyRequest, FastifyReply } from 'fastify';
-import { UserCreate, UserUpdate } from '../../types/user-types.js';
+import type { FastifyRequest, FastifyReply } from 'fastify';
+import type { UserCreate, UserUpdate } from '../../types/user-types.js';
 import {
   checkIfUserExist,
   createUser,
@@ -7,7 +7,6 @@ import {
   getUser,
   updateUser,
 } from './user.service.js';
-import { Forbidden } from '../../common/app-error.js';
 
 export const createUserController = async (
   request: FastifyRequest<{ Body: UserCreate }>,
@@ -20,7 +19,6 @@ export const createUserController = async (
     const result = await createUser(fastify.prisma, body);
     reply.code(201).send(result);
   } catch (error: any) {
-    console.log('value ', error);
     reply.code(error.statusCode).send({ error: error.message });
   }
 };
@@ -63,6 +61,7 @@ export const updateUserController = async (
     reply.code(error.statusCode).send({ message: error.message });
   }
 };
+
 export const deleteUserController = async (
   request: FastifyRequest<{ Params: { id: string } }>,
   reply: FastifyReply

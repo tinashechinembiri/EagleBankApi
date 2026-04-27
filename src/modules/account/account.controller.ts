@@ -1,5 +1,5 @@
-import { FastifyReply, FastifyRequest } from 'fastify';
-import {
+import type { FastifyReply, FastifyRequest } from 'fastify';
+import type {
   AccountInput,
   AccountUpdateInput,
 } from '../../schema/account-schema.js';
