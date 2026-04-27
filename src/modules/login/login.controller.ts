@@ -10,7 +10,7 @@ export const loginController = async (request: LoginRequest,
     const { prisma, jwt } = request.server;
     const data = await loginService(request.body, prisma);
 
-    const token = jwt.sign(data);
+    const token = jwt.sign(data, { expiresIn: '15m' });
 
     return reply.code(201).send({ token });
 

@@ -1,19 +1,17 @@
 export class AppError extends Error {
-    statusCode: number
+  statusCode: number;
 
-    constructor(message = "Internal server error", statusCode = 500) {
+  constructor(message = 'Internal server error', statusCode = 500) {
+    super(message);
 
-        super(message)
+    this.statusCode = statusCode;
 
-        this.statusCode = statusCode
-
-        Error.captureStackTrace(this, this.constructor)
-
-    }
+    Error.captureStackTrace(this, this.constructor);
+  }
 }
 
 export const BadRequest = (msg: string) => new AppError(msg, 400);
-export const Forbidden = (msg = 'Forbidden') => new AppError(msg, 403)
-export const Unauthorized = (msg = 'Unauthorized') => new AppError(msg, 401)
+export const Forbidden = (msg = 'Forbidden') => new AppError(msg, 403);
+export const Unauthorized = (msg = 'Unauthorized') => new AppError(msg, 401);
 
-export const NotFound = (msg = 'Not found') => new AppError(msg, 404)
+export const NotFound = (msg = 'Not found') => new AppError(msg, 404);
