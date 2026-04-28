@@ -1,13 +1,13 @@
 import { Prisma } from '@prisma/client';
-import { BadRequest, Forbidden, NotFound } from '../../common/app-error.js';
+import { BadRequest, Forbidden, NotFound } from '../../../common/app-error.js';
 import {
   checkIfUserExist,
   createUser,
   deleteUser,
   getUser,
   updateUser,
-} from './user.service.js';
-import { removeDeepKeys } from '../../common/common.js';
+} from '../user.service.js';
+import { removeDeepKeys } from '../../../common/common.js';
 
 describe('user-service', () => {
   let mockPrisma: any;

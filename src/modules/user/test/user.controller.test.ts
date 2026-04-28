@@ -3,9 +3,9 @@ import {
   getUserController,
   updateUserController,
   deleteUserController,
-} from './user.controller.js';
+} from '../user.controller.js';
 
-import * as userService from './user.service.js';
+import * as userService from '../user.service.js';
 
 const mockPrisma = {};
 

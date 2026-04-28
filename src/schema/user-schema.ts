@@ -15,7 +15,7 @@ const addressSchema = z
 
 export const createUserSchema = z
   .object({
-    name: z.string().min(2, 'Name must be at leat 2 characters'),
+    name: z.string().min(2, 'Name must be at least 2 characters'),
     address: addressSchema,
     phoneNumber: z.string().regex(/^\+?[0-9]{1,14}$/, 'Invalid phone number'),
     email: z.email('Invalid email address'),

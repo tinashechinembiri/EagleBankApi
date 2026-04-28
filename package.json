@@ -10,6 +10,7 @@
     "start": "node dist/server.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "test:unit": "jest --coverage src",
     "format": "prettier --write .",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
