@@ -25,13 +25,13 @@ export default async function transactionRoutes(fastify: FastifyInstance) {
   );
 
   fastify.get<{ Params: { accountId: string } }>(
-    '/accountId/transactions',
+    '/:accountId/transactions',
     { preValidation: [authenticate] },
     listAccountTransactionController
   );
 
   fastify.get<{ Params: { accountId: string; transactionId: string } }>(
-    '/accountId/transactions/transactionId',
+    '/:accountId/transactions/:transactionId',
     { preValidation: [authenticate] },
     getTransactionController
   );

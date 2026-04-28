@@ -4,7 +4,7 @@ import {
   getAccount,
   listUserBankAccounts,
   updateAccount,
-} from './account.service.js';
+} from '../account.service.js';
 
 describe('account service', () => {
   let mockPrisma: any;

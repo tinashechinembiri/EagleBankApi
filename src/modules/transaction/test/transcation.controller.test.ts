@@ -2,9 +2,9 @@ import {
   createTransactionController,
   listAccountTransactionController,
   getTransactionController,
-} from './transaction.controller.js';
+} from '../transaction.controller.js';
 
-import * as transactionService from './transcation.service.js';
+import * as transactionService from '../transcation.service.js';
 
 const mockPrisma = {};
 

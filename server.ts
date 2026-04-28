@@ -9,6 +9,7 @@ import accountRoutes from './src/modules/account/account.routes.js';
 import 'dotenv/config';
 import rateLimit from '@fastify/rate-limit';
 import helmet from '@fastify/helmet';
+import { storage } from './src/common/logger.js';
 
 const fastify = Fastify({ logger: true });
 
@@ -16,6 +17,10 @@ await fastify.register(prismaPlugin);
 
 fastify.get('/health', async () => {
   return { status: 'ok' };
+});
+
+fastify.addHook('onRequest', (request, _reply, done) => {
+  storage.run(request.log, done);
 });
 
 fastify.register(rateLimit, {
